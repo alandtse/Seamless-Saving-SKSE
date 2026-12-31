@@ -119,6 +119,7 @@ jobs:
             exit 1
           }
 
+          Copy-Item (Join-Path (Split-Path $dllPath) "Docs") "$outputDir/" -Recurse
           Copy-Item $dllPath "$outputDir/SKSE/Plugins/"
           if ($pdbPath) {
             Copy-Item $pdbPath "$outputDir/SKSE/Plugins/"
