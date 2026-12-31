@@ -29,12 +29,18 @@ add_rules("plugin.vsxmake.autoupdate")
 -- add packages
 add_requires("minhook")
 add_requires("boost", { configs = { filesystem = false } })
+add_repositories("embed-licenses https://github.com/alandtse/embed-licenses.git v0.2.0")
+add_requires("embed-licenses")
 
 -- targets
 target("SeamlessSaving")
 -- add dependencies to target
 add_deps("commonlibsse-ng")
-add_packages("minhook", "boost")
+add_packages("minhook", "boost", "embed-licenses")
+add_rules("@embed-licenses/embed", {
+    bundled = { "lib/commonlibsse-ng", "lib/commonlibsse-ng/extern/*" },
+    output = "Docs/seamless-saving/THIRD-PARTY-NOTICES.txt",
+})
 
 -- unicode (matches cmake preset flags -DUNICODE -D_UNICODE)
 add_defines("UNICODE", "_UNICODE")
